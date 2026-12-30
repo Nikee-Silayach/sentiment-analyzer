@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentiment Analyzer</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 650px; margin: 30px auto; padding: 0 15px; }
+    textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; }
+    button { margin-top: 8px; padding: 10px 18px; font-size: 16px; }
+    .row { display: flex; align-items: center; margin: 8px 0; }
+    .name { width: 90px; }
+    .track { flex: 1; margin-right: 12px; }
+    .bar { height: 22px; }
+    .Positive { background: #8fd19e; }
+    .Neutral { background: #cccccc; }
+    .Negative { background: #f1a1a1; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Sentiment Analyzer</h1>
+  <form method="post">
+    <label for="reviews">Type or paste reviews, one on each line:</label>
+    <textarea id="reviews" name="reviews" rows="6" required>{{ text }}</textarea>
+    <button>Analyze</button>
+  </form>
+
+  {% if results %}
+  <h2>Report</h2>
+  {% for name, count in counts.items() %}
+  <div class="row">
+    <span class="name">{{ name }}</span>
+    <div class="track"><div class="bar {{ name }}" style="width: {{ 100 * count / results|length }}%"></div></div>
+    <span>{{ count }}</span>
+  </div>
+  {% endfor %}
+
+  <h2>Reviews</h2>
+  <table>
+    <tr><th>Review</th><th>Sentiment</th><th>Score</th></tr>
+    {% for review, sentiment, score in results %}
+    <tr><td>{{ review }}</td><td class="{{ sentiment }}">{{ sentiment }}</td><td>{{ score }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</body>
+</html>
